@@ -1,0 +1,27 @@
+services:
+  db:
+    image: mysql:8
+    container_name: {{SUBDOMAIN}}_db
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wpuser
+      MYSQL_PASSWORD: wppass
+    volumes:
+      - db_data_{{SUBDOMAIN}}:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:6.5-php8.2-apache
+    container_name: {{SUBDOMAIN}}_wordpress
+    ports:
+      - "{{PORT}}:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wpuser
+      WORDPRESS_DB_PASSWORD: wppass
+      WORDPRESS_DB_NAME: wordpress
+    depends_on:
+      - db
+
+volumes:
+  db_data_{{SUBDOMAIN}}:
