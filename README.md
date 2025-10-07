@@ -92,3 +92,4 @@ After deployment, view:
 * Include container metrics (CPU, memory)
 * Replace `localtest.me` with a local DNS alternative
 * Integrate with AWS ECS, Kubernetes, or serverless infrastructure
+* Option to delete existing services
